@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: #eaebe4;
+  --color-surface: #f4f5ee;
+  --color-recess: #e0e2d8;
+  --color-ink: #161c22;
+  --color-muted: #5c6360;
+  --color-rule: #c8ccbe;
+  --color-hair: #d6d9cd;
+  --color-cheap: #0e6b52;
+  --color-rich: #9e2b25;
+  --color-brass: #8a6d1f;
+
+  /* Marcas del cuadrante. Son colores de estado (oportunidad · trampa ·
+     ninguno), no de identidad: los once sectores se distinguen por su etiqueta
+     directa y por su posición, nunca por el tono. Validados con el script de
+     paleta contra ambas superficies. */
+  --color-chart-good: #046b4e;
+  --color-chart-trap: #ad2a16;
+  --color-chart-neutral: #616763;
+
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+/* El verde y el rojo no son decorativos: codifican barato contra caro, que es
+   la lectura central de toda la aplicación. Se mantienen en ambos temas. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ground: #12161a;
+    --color-surface: #1a1f25;
+    --color-recess: #0c1013;
+    --color-ink: #e3e6e0;
+    --color-muted: #8e9791;
+    --color-rule: #2e353c;
+    --color-hair: #242a30;
+    --color-cheap: #5bc3a1;
+    --color-rich: #e5786f;
+    --color-brass: #cda13a;
+    --color-chart-good: #2fa97f;
+    --color-chart-trap: #de5a4d;
+    --color-chart-neutral: #7c857f;
+  }
+}
+
+html {
+  background: var(--color-ground);
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-brass) 30%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
